@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"strconv"
 	"strings"
 )
 
@@ -49,7 +50,7 @@ func main() {
 	}
 	cardNumber := "4000123456789017"
 	luhnResult := LuhnCheck(cardNumber)
-	fmt.Printf("Валиден по Луне: %v\n", luhnResult)
+	fmt.Println("Валиден по Луне: " + strconv.FormatBool(luhnResult))
 	bank := DetectBank(cardNumber, banks)
-	fmt.Printf("Банк: %s\n", bank.Name)
+	fmt.Println("Банк: " + bank.Name)
 }
