@@ -52,5 +52,9 @@ func main() {
 	luhnResult := LuhnCheck(cardNumber)
 	fmt.Println("Валиден по Луне: " + strconv.FormatBool(luhnResult))
 	bank := DetectBank(cardNumber, banks)
-	fmt.Println("Банк: " + bank.Name)
+	bankName := "не определён"
+	if bank != nil {
+		bankName = bank.Name
+	}
+	fmt.Println("Банк: " + bankName)
 }
